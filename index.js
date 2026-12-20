@@ -22,6 +22,10 @@ async function main() {
       EX: 60,
     });
 
+    await client.mSet({ name: "harshali", age: "22" });
+    const values = await client.mGet(["name", "age"]);
+    console.log(values);
+
     // Retrieve OTP and its remaining time to live
     const otp = await client.get("otp:101");
     const ttl = await client.ttl("otp:101");
