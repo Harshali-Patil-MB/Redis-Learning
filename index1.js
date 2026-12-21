@@ -4,10 +4,10 @@ const express = require("express");
 const AppDataSource = require("./config/database");
 const Patient = require("./entities/Patient");
 const redisClient = require("./config/redis");
-
+const otpRoutes = require("./routes/otp.routes");
 const app = express();
 app.use(express.json());
-
+app.use("/patients", otpRoutes);
 let patientRepository;
 
 // Create patient
