@@ -54,6 +54,7 @@ app.put("/patients/:id", async (req, res) => {
 
     const updatedPatient = await patientRepository.save(patient);
 
+    await redisClient.del(`patient:${updatedPatient.id}`);
     res.json({
       message: "Patient updated successfully",
       patient: updatedPatient,
