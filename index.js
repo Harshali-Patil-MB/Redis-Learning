@@ -32,6 +32,22 @@ async function main() {
 
     console.log("OTP:", otp);
     console.log("Expires in:", ttl, "seconds");
+
+    // Store patient details
+    await client.hSet("patient:101", {
+      name: "Rahul",
+      age: "25",
+      city: "Pune",
+    });
+
+    // Get one field
+    const name = await client.hGet("patient:101", "name");
+
+    // Get all fields
+    const patient = await client.hGetAll("patient:101");
+
+    console.log(name);
+    console.log(patient);
   } catch (error) {
     console.error(error);
   } finally {
