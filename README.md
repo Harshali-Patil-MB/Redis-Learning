@@ -12,11 +12,15 @@ A simple healthcare backend project built to learn Redis caching and OTP verific
 - Docker
 
 ## Features
-- Create and update patient APIs
-- Fetch patient data using Redis Cache-Aside
-- Cache invalidation after patient updates
-- OTP generation and verification using Redis
-- Automatic OTP expiry
+Create and update patient APIs
+
+Fetch patient data using Redis Cache-Aside pattern
+
+Cache invalidation after patient updates
+
+OTP generation and verification using Redis
+
+Automatic OTP expiry (60 seconds)
 
 ## Setup
 
@@ -61,5 +65,4 @@ node index1.js
 - OTP expiry: 60 seconds
 - Cache invalidation after patient updates
 
-## Note
-This is a learning project using dummy patient data. Not intended for production use.
+
