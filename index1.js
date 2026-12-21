@@ -3,6 +3,7 @@ require("dotenv").config();
 const express = require("express");
 const AppDataSource = require("./config/database");
 const Patient = require("./entities/Patient");
+const redisClient = require("./config/redis");
 
 const app = express();
 app.use(express.json());
@@ -71,6 +72,9 @@ async function startServer() {
     patientRepository = AppDataSource.getRepository(Patient);
 
     console.log("PostgreSQL connected");
+
+    await redisClient.connect();
+    console.log("Redis connected");
 
     app.listen(3005, () => {
       console.log("Server running on port 3005");
