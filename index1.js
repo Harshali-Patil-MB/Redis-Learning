@@ -64,6 +64,55 @@ app.put("/patients/:id", async (req, res) => {
   }
 });
 
+//REDIS CACHING USING CACHE ASIDE PATTERN
+
+app.get("/patients/:id", async (req, res) => {
+  try {
+    const patientId = req.params.id;
+    const cacheKey = `patient:${patientId}`;
+
+    // Check Redis first
+    //get function
+
+    const cachedPatient = await redisClient.get(cacheKey);
+
+    if (cachedPatient) {
+      console.log("Cache HIT");
+
+      return res.json({
+        source: "Redis",
+        patient: JSON.parse(cachedPatient),
+      });
+    }
+
+    console.log("Cache MISS");
+
+    // Fetch data from PostgreSQL
+    const patient = await patientRepository.findOneBy({
+      id: Number(patientId),
+    });
+
+    if (!patient) {
+      return res.status(404).json({
+        message: "Patient not found",
+      });
+    }
+
+    // Store patient in Redis for 5 minutes
+    await redisClient.set(cacheKey, JSON.stringify(patient), { EX: 300 });
+
+    res.json({
+      source: "PostgreSQL",
+      patient,
+    });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({
+      message: "Something went wrong",
+    });
+  }
+});
+
 // Start server
 async function startServer() {
   try {
